@@ -56,7 +56,7 @@ onMounted(() => {
           通过Vue3、Three.js等现代技术栈，创造沉浸式的数字体验。
         </p>
         <div class="hero-buttons">
-          <router-link to="/blog" class="btn btn-primary">查看博客</router-link>
+          <router-link to="/blog" class="btn btn-primary">访问博客</router-link>
           <router-link to="/log" class="btn btn-logdary">查看日志</router-link>
           <router-link to="/about" class="btn btn-secondary">了解更多</router-link>
         </div>
