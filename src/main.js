@@ -3,6 +3,15 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './router'
+import nprogress from 'nprogress'
+import 'nprogress/nprogress.css' // 引入 nprogress 样式文件
+
+// 配置 NProgress
+nprogress.configure({
+  showSpinner: false,
+  easing: "ease",
+  speed: 500,
+});
 
 const app = createApp(App)
 

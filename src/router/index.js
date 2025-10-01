@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import nprogress from 'nprogress'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,5 +26,14 @@ const router = createRouter({
     }
   ],
 })
+// 添加导航守卫进行调试
+router.beforeEach((to, from, next) => {
+  nprogress.start();
+  next();
+});
+
+router.afterEach(() => {
+  nprogress.done();
+});
 
 export default router
