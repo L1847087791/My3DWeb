@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
 
 const selectedYear = ref('all')
 const selectedType = ref('all')
@@ -193,14 +193,26 @@ const getImportanceClass = (importance) => {
   return `importance-${importance}`
 }
 
-onMounted(() => {
-  // 时间线动画
-  const timelineItems = document.querySelectorAll('.timeline-item')
-  timelineItems.forEach((item, index) => {
-    setTimeout(() => {
-      item.classList.add('animate-in')
-    }, index * 150)
+const animateItems = () => {
+  nextTick(() => {
+    const timelineItems = document.querySelectorAll('.timeline-item')
+    timelineItems.forEach((item, index) => {
+      // 先移除动画类，确保重新触发
+      item.classList.remove('animate-in')
+      setTimeout(() => {
+        item.classList.add('animate-in')
+      }, index * 150)
+    })
   })
+}
+
+onMounted(() => {
+  animateItems()
+})
+
+// 监听过滤条件变化，重新触发动画
+watch([selectedYear, selectedType], () => {
+  animateItems()
 })
 </script>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
 
 const searchQuery = ref('')
 const selectedCategory = ref('all')
@@ -225,14 +225,26 @@ const changePage = (page) => {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-onMounted(() => {
-  // 页面加载动画
-  const cards = document.querySelectorAll('.blog-card, .featured-card')
-  cards.forEach((card, index) => {
-    setTimeout(() => {
-      card.classList.add('animate-in')
-    }, index * 100)
+const animateCards = () => {
+  nextTick(() => {
+    const cards = document.querySelectorAll('.blog-card, .featured-card')
+    cards.forEach((card, index) => {
+      // 先移除动画类，确保重新触发
+      card.classList.remove('animate-in')
+      setTimeout(() => {
+        card.classList.add('animate-in')
+      }, index * 100)
+    })
   })
+}
+
+onMounted(() => {
+  animateCards()
+})
+
+// 监听过滤条件和分页变化，重新触发动画
+watch([selectedCategory, searchQuery, currentPage], () => {
+  animateCards()
 })
 </script>
 
