@@ -118,6 +118,9 @@ const submitForm = async () => {
   setTimeout(() => {
     isSubmitting.value = false
     submitSuccess.value = true
+    //打印提交内容
+    console.log(JSON.parse(JSON.stringify(form)));
+
     // 重置表单
     Object.keys(form).forEach(key => form[key] = '')
 
@@ -186,18 +189,13 @@ const getSkillColor = (level) => {
     <!-- Navigation Tabs -->
     <section class="tabs-section">
       <div class="tabs-container">
-        <button
-          v-for="tab in [
-            { id: 'about', name: '关于我', icon: '👤' },
-            { id: 'skills', name: '技能', icon: '⚡' },
-            { id: 'experience', name: '经历', icon: '💼' },
-            { id: 'services', name: '服务', icon: '🚀' },
-            { id: 'contact', name: '联系', icon: '📞' }
-          ]"
-          :key="tab.id"
-          @click="activeTab = tab.id"
-          :class="['tab-btn', { active: activeTab === tab.id }]"
-        >
+        <button v-for="tab in [
+          { id: 'about', name: '关于我', icon: '👤' },
+          { id: 'skills', name: '技能', icon: '⚡' },
+          { id: 'experience', name: '经历', icon: '💼' },
+          { id: 'services', name: '服务', icon: '🚀' },
+          { id: 'contact', name: '联系', icon: '📞' }
+        ]" :key="tab.id" @click="activeTab = tab.id" :class="['tab-btn', { active: activeTab === tab.id }]">
           <span class="tab-icon">{{ tab.icon }}</span>
           <span class="tab-name">{{ tab.name }}</span>
         </button>
@@ -259,23 +257,16 @@ const getSkillColor = (level) => {
         <div class="skills-content">
           <h2>技能专长</h2>
           <div class="skills-grid">
-            <div
-              v-for="skill in filteredSkills"
-              :key="skill.name"
-              class="skill-card"
-            >
+            <div v-for="skill in filteredSkills" :key="skill.name" class="skill-card">
               <div class="skill-header">
                 <h4 class="skill-name">{{ skill.name }}</h4>
                 <span class="skill-percentage">{{ skill.level }}%</span>
               </div>
               <div class="skill-bar">
-                <div
-                  class="skill-progress"
-                  :style="{
-                    width: skill.level + '%',
-                    backgroundColor: getSkillColor(skill.level)
-                  }"
-                ></div>
+                <div class="skill-progress" :style="{
+                  width: skill.level + '%',
+                  backgroundColor: getSkillColor(skill.level)
+                }"></div>
               </div>
               <div class="skill-category">{{ skill.category }}</div>
             </div>
@@ -429,13 +420,8 @@ const getSkillColor = (level) => {
               <div class="social-links">
                 <h4>社交媒体</h4>
                 <div class="social-grid">
-                  <a
-                    v-for="social in socialLinks"
-                    :key="social.name"
-                    :href="social.url"
-                    class="social-link"
-                    target="_blank"
-                  >
+                  <a v-for="social in socialLinks" :key="social.name" :href="social.url" class="social-link"
+                    target="_blank">
                     <span class="social-icon">{{ social.icon }}</span>
                     <span class="social-name">{{ social.name }}</span>
                   </a>
@@ -449,20 +435,12 @@ const getSkillColor = (level) => {
                 <div class="form-row">
                   <div class="form-group">
                     <label>姓名 *</label>
-                    <input
-                      v-model="form.name"
-                      type="text"
-                      :class="{ error: formErrors.name }"
-                    >
+                    <input v-model="form.name" type="text" :class="{ error: formErrors.name }">
                     <span v-if="formErrors.name" class="error-text">{{ formErrors.name }}</span>
                   </div>
                   <div class="form-group">
                     <label>邮箱 *</label>
-                    <input
-                      v-model="form.email"
-                      type="email"
-                      :class="{ error: formErrors.email }"
-                    >
+                    <input v-model="form.email" type="email" :class="{ error: formErrors.email }">
                     <span v-if="formErrors.email" class="error-text">{{ formErrors.email }}</span>
                   </div>
                 </div>
@@ -504,30 +482,18 @@ const getSkillColor = (level) => {
 
                 <div class="form-group">
                   <label>邮件主题 *</label>
-                  <input
-                    v-model="form.subject"
-                    type="text"
-                    :class="{ error: formErrors.subject }"
-                  >
+                  <input v-model="form.subject" type="text" :class="{ error: formErrors.subject }">
                   <span v-if="formErrors.subject" class="error-text">{{ formErrors.subject }}</span>
                 </div>
 
                 <div class="form-group">
                   <label>项目描述 *</label>
-                  <textarea
-                    v-model="form.message"
-                    rows="6"
-                    placeholder="请详细描述您的项目需求、目标用户、功能要求等..."
-                    :class="{ error: formErrors.message }"
-                  ></textarea>
+                  <textarea v-model="form.message" rows="6" placeholder="请详细描述您的项目需求、目标用户、功能要求等..."
+                    :class="{ error: formErrors.message }"></textarea>
                   <span v-if="formErrors.message" class="error-text">{{ formErrors.message }}</span>
                 </div>
 
-                <button
-                  type="submit"
-                  class="submit-btn"
-                  :disabled="isSubmitting"
-                >
+                <button type="submit" class="submit-btn" :disabled="isSubmitting">
                   <span v-if="isSubmitting">发送中...</span>
                   <span v-else>发送消息</span>
                 </button>
@@ -565,12 +531,12 @@ const getSkillColor = (level) => {
 }
 
 .profile-card {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 2rem;
   text-align: center;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .profile-avatar {
@@ -579,7 +545,7 @@ const getSkillColor = (level) => {
   height: 120px;
   margin: 0 auto 1.5rem;
   border-radius: 50%;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -675,19 +641,19 @@ const getSkillColor = (level) => {
 }
 
 .btn-secondary {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: white;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   display: inline-block;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
 .tabs-section {
-  background: rgba(0,0,0,0.3);
+  background: rgba(0, 0, 0, 0.3);
   padding: 2rem;
   position: sticky;
   top: 0;
@@ -709,7 +675,7 @@ const getSkillColor = (level) => {
   gap: 0.5rem;
   padding: 1rem 1.5rem;
   border-radius: 50px;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   background: transparent;
   color: white;
   cursor: pointer;
@@ -719,8 +685,8 @@ const getSkillColor = (level) => {
 
 .tab-btn:hover,
 .tab-btn.active {
-  background: rgba(255,255,255,0.2);
-  border-color: rgba(255,255,255,0.5);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-2px);
 }
 
@@ -735,8 +701,15 @@ const getSkillColor = (level) => {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .about-content h2,
@@ -773,12 +746,12 @@ const getSkillColor = (level) => {
 }
 
 .achievement-card {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
   text-align: center;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   transition: transform 0.3s ease;
 }
 
@@ -799,11 +772,11 @@ const getSkillColor = (level) => {
 }
 
 .skill-card {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 10px;
   padding: 1.5rem;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .skill-header {
@@ -825,7 +798,7 @@ const getSkillColor = (level) => {
 
 .skill-bar {
   height: 8px;
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 0.5rem;
@@ -850,11 +823,11 @@ const getSkillColor = (level) => {
 }
 
 .category-card {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .category-card h4 {
@@ -891,15 +864,15 @@ const getSkillColor = (level) => {
   height: 2rem;
   background: #FFD700;
   border-radius: 50%;
-  border: 4px solid rgba(255,255,255,0.1);
+  border: 4px solid rgba(255, 255, 255, 0.1);
 }
 
 .timeline-content {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .exp-header {
@@ -919,7 +892,7 @@ const getSkillColor = (level) => {
 }
 
 .exp-company {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   padding: 0.3rem 0.8rem;
   border-radius: 12px;
 }
@@ -931,7 +904,7 @@ const getSkillColor = (level) => {
 
 .achievements-list li {
   padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .education {
@@ -941,11 +914,11 @@ const getSkillColor = (level) => {
 .education-card {
   display: flex;
   gap: 2rem;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .education-icon {
@@ -961,12 +934,12 @@ const getSkillColor = (level) => {
 }
 
 .service-card {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
   text-align: center;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   transition: transform 0.3s ease;
 }
 
@@ -1010,11 +983,11 @@ const getSkillColor = (level) => {
 
 .step {
   text-align: center;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .step-number {
@@ -1040,7 +1013,7 @@ const getSkillColor = (level) => {
   display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   padding: 1.5rem;
   border-radius: 10px;
 }
@@ -1062,7 +1035,7 @@ const getSkillColor = (level) => {
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   text-decoration: none;
   color: white;
@@ -1074,11 +1047,11 @@ const getSkillColor = (level) => {
 }
 
 .contact-form {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border-radius: 15px;
   padding: 2rem;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .form-row {
@@ -1103,15 +1076,15 @@ const getSkillColor = (level) => {
   width: 100%;
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.3);
-  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
   color: white;
   font-size: 1rem;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .form-group input.error,
