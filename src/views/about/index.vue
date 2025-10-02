@@ -140,6 +140,22 @@ const getSkillColor = (level) => {
   if (level >= 70) return '#2196F3'
   return '#9E9E9E'
 }
+
+const scrollToContact = () => {
+  // 切换到contact选项卡
+  activeTab.value = 'contact'
+
+  // 等待DOM更新后滚动到contact内容区域
+  setTimeout(() => {
+    const contactSection = document.querySelector('.contact-content')
+    if (contactSection) {
+      contactSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      })
+    }
+  }, 100)
+}
 </script>
 
 <template>
@@ -179,7 +195,7 @@ const getSkillColor = (level) => {
             擅长Vue.js、Three.js、WebGL等现代技术栈，具备丰富的项目经验和深厚的技术功底。
           </p>
           <div class="hero-buttons">
-            <button @click="activeTab = 'contact'" class="btn btn-primary">开始合作</button>
+            <button @click="scrollToContact" class="btn btn-primary">开始合作</button>
             <a href="/blog" class="btn btn-secondary">查看作品</a>
           </div>
         </div>
